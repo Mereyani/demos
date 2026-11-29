@@ -91,6 +91,7 @@ section{padding:26px 0}
 .card p{margin:2px 0 8px;color:var(--muted);font-size:14px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .price{font-family:var(--font-head);font-weight:800;color:var(--accent);font-size:17px}
+.ask{font-size:14px;font-weight:700;color:var(--muted)}
 .est{font-size:11px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{width:38px;height:38px;border-radius:12px;background:var(--surface-2);font-size:22px;font-weight:800;display:grid;place-items:center}
@@ -192,7 +193,7 @@ const CONFIG = {"mode":"order","demo":true,"name":"كيوي كافيه","nameEn"
       </div>
     </div>
     <section id="menu"><div class="wrap">
-      <div class="sec-title"><h2>القائمة</h2><span class="note" id="priceNote"></span></div>
+      <div class="sec-title"><h2 id="menuTitle">القائمة</h2><span class="note" id="priceNote"></span></div>
       <div class="grid" id="items"></div>
       <div class="empty" id="noItems" hidden>لا توجد نتائج مطابقة</div>
     </div></section>
@@ -379,7 +380,8 @@ const CONFIG = {"mode":"order","demo":true,"name":"كيوي كافيه","nameEn"
   /* ---- ORDER MODE ---- */
   if (C.mode === "order") {
     $("#orderView").hidden = false;
-    $("#mainCta").textContent = "🍽️ تصفّح القائمة واطلب";
+    $("#mainCta").textContent = C.ctaLabel || "🍽️ تصفّح القائمة واطلب";
+    if (C.menuTitle) $("#menuTitle").textContent = C.menuTitle;
     $("#mainCta").href = "#menu";
     let cat = "all", query = "";
     const cart = store.get("cart:" + C.nameEn, {});
@@ -414,7 +416,7 @@ const CONFIG = {"mode":"order","demo":true,"name":"كيوي كافيه","nameEn"
             <h4>${esc(i.name)}</h4>
             ${i.desc ? `<p>${esc(i.desc)}</p>` : ""}
             <div class="row">
-              <span class="price">${fmt(i.price)}${i.est ? '<span class="est">تقديري</span>' : ""}</span>
+              <span class="price">${i.price ? fmt(i.price) : '<span class="ask">السعر عند الطلب</span>'}${i.price && i.est ? '<span class="est">تقديري</span>' : ""}</span>
               <div class="qty">
                 ${cart[i.id] ? `<button data-dec="${esc(i.id)}" aria-label="إنقاص">−</button><span>${cart[i.id]}</span>` : ""}
                 <button class="add" data-inc="${esc(i.id)}" aria-label="إضافة ${esc(i.name)}">+</button>
@@ -433,15 +435,17 @@ const CONFIG = {"mode":"order","demo":true,"name":"كيوي كافيه","nameEn"
       const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
       if (inc) change(inc.dataset.inc, 1); if (dec) change(dec.dataset.dec, -1);
     });
-    const total = () => Object.entries(cart).reduce((s,[k,q]) => s + byId[k].price*q, 0);
+    const total = () => Object.entries(cart).reduce((s,[k,q]) => s + (byId[k].price||0)*q, 0);
+    const unpriced = () => Object.keys(cart).some(k => !byId[k].price);
     const count = () => Object.values(cart).reduce((s,q) => s+q, 0);
     function renderCart(){
       const n = count();
       $("#cartbar").classList.toggle("show", n > 0);
-      $("#cartCount").textContent = n; $("#cartSum").textContent = fmt(total());
-      $("#cartTotal").textContent = fmt(total());
+      const sumText = total() ? fmt(total()) + (unpriced() ? " +" : "") : "عند التأكيد";
+      $("#cartCount").textContent = n; $("#cartSum").textContent = sumText;
+      $("#cartTotal").textContent = sumText;
       $("#cartLines").innerHTML = Object.entries(cart).map(([k,q]) => `
-        <div class="line"><div><b>${esc(byId[k].name)}</b><div class="note">${fmt(byId[k].price)} × ${q}</div></div>
+        <div class="line"><div><b>${esc(byId[k].name)}</b><div class="note">${byId[k].price ? fmt(byId[k].price) + " × " + q : "الكمية: " + q + " · السعر عند الطلب"}</div></div>
         <div class="qty"><button data-dec="${esc(k)}" aria-label="إنقاص">−</button><span>${q}</span><button class="add" data-inc="${esc(k)}" aria-label="زيادة">+</button></div></div>`).join("")
         || '<p class="empty">السلة فارغة</p>';
     }
@@ -462,10 +466,10 @@ const CONFIG = {"mode":"order","demo":true,"name":"كيوي كافيه","nameEn"
       if (!f.name.value.trim()) { f.name.focus(); return toast("اكتب اسمك من فضلك"); }
       if (type==="delivery" && !f.address.value.trim()) { f.address.focus(); return toast("اكتب العنوان للتوصيل"); }
       const obr = branches.length > 1 ? branches[+f.branch.value] : null;
-      const lines = Object.entries(cart).map(([k,q]) => `- ${byId[k].name} × ${q} = ${fmt(byId[k].price*q)}`);
+      const lines = Object.entries(cart).map(([k,q]) => `- ${byId[k].name} × ${q}` + (byId[k].price ? ` = ${fmt(byId[k].price*q)}` : " (يُسعَّر عند التأكيد)"));
       const msg = [
         `*طلب جديد — ${C.name}*`, "", ...lines, "",
-        `*المجموع:* ${fmt(total())}` + (anyEst ? " (قابل للتأكيد)" : ""),
+        (total() ? `*المجموع:* ${fmt(total())}` + (anyEst || unpriced() ? " (قابل للتأكيد)" : "") : "*المجموع:* يُحدَّد عند التأكيد"),
         `*نوع الطلب:* ${type==="delivery" ? "توصيل" : "استلام من المحل"}`,
         obr ? `*الفرع:* ${obr.name}` : null,
         `*الاسم:* ${f.name.value.trim()}`,
