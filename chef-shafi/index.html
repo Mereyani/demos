@@ -314,6 +314,142 @@ box-shadow:0 0 0 6px #3b3430,0 30px 60px -10px #000}
 
 
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.appbar,.toolbar,.cartbar,.toast{background:var(--bg)}}
+/* ===== v7 photo mode (html.ph): Apple-style photo hero, rail, media rows, motion ===== */
+.ph .hero{padding:0 0 var(--s4)}
+.ph .hero .pat{display:none}
+.ph .hero-grid{display:flex!important;flex-direction:column;align-items:stretch!important;gap:var(--s4);min-height:0!important}
+.ph .hero-copy{display:flex!important;flex-direction:column;gap:var(--s4)}
+.ph .hero-copy>*{order:0!important}
+.ph .menu{grid-template-columns:minmax(0,1fr)!important}
+.ph .stage{order:-1!important;align-self:stretch!important;grid-column:auto!important;grid-row:auto!important;position:relative;height:auto!important;margin:0 calc(var(--s5)*-1)!important;perspective:none;max-width:none!important;width:auto!important}
+.ph .stage::after{display:none!important}
+.ph .sig{position:relative!important;inset:auto;animation:none!important;transform:none!important;scale:1!important}
+.phm{position:relative;margin:0;height:min(64vh,520px);min-height:340px;overflow:hidden;background:var(--surface-2);border-radius:0 0 32px 32px;isolation:isolate}
+.phm .pz{position:absolute;inset:0}
+.phm img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 1.8s var(--ease) both}
+@keyframes kb{from{transform:scale(1.09);opacity:.4}}
+.phm::after{content:"";position:absolute;inset:0;--sc:color-mix(in srgb,var(--scrim,#000) 88%,#000);background:linear-gradient(to top,rgb(0 0 0/.7) 0%,rgb(0 0 0/.3) 40%,transparent 64%);background:linear-gradient(to top,var(--sc) 0%,color-mix(in srgb,var(--sc) 55%,transparent) 36%,transparent 62%);pointer-events:none}
+.phm .ov{position:absolute;inset:auto 0 0;z-index:1;padding:var(--s6) var(--s5) var(--s6);color:#fff;display:grid;gap:var(--s2)}
+.phm .ov h1.name{color:#fff!important;margin:0;text-shadow:0 2px 18px rgb(0 0 0/.35);font-size:clamp(40px,11vw,76px)!important;line-height:1.1!important}
+.phm .kick{font-size:15px;font-weight:600;opacity:.92;display:flex;gap:8px;align-items:center}
+.phm figcaption{position:absolute;top:var(--s3);inset-inline-start:var(--s3);z-index:1;font-size:14px;color:#fff;background:rgb(0 0 0/.42);border-radius:999px;padding:2px 10px}
+.ph .tagline{font-size:19px!important;font-weight:600;color:var(--text)!important;margin:0}
+.ph .brand{display:none!important}
+@supports (animation-timeline:view()){
+@media (prefers-reduced-motion:no-preference){
+.phm .pz{animation:par linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+@keyframes par{to{transform:translateY(14%) scale(1.06)}}
+.phm .ov{animation:fadeov linear both;animation-timeline:view();animation-range:exit 10% exit 70%}
+@keyframes fadeov{to{opacity:0;transform:translateY(-24px)}}
+}
+}
+@media(min-width:820px){
+.ph .stage{margin:var(--s6) 0 0!important}
+.phm{height:min(58vh,560px);border-radius:32px}
+.phm .ov{padding:var(--s10) var(--s10) var(--s8)}
+.ph .hero-copy{display:grid!important;grid-template-columns:1.2fr 1fr;align-items:center;column-gap:var(--s10)}
+.ph .hero-copy .tagline{grid-column:1}.ph .hero-copy .pills{grid-column:1}.ph .hero-copy .cta-wrap{grid-column:2;grid-row:1/3}
+}
+/* rail of picks (scroll-snap carousel) */
+.feat{padding-block:var(--s6) var(--s2)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(76%,290px);gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+padding:var(--s2) var(--s5) var(--s4);margin-inline:calc(var(--s5)*-1);scrollbar-width:none;scroll-padding-inline:var(--s5)}
+.rail::-webkit-scrollbar{display:none}
+.fc{scroll-snap-align:start;background:var(--surface);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;
+box-shadow:0 1px 2px rgb(0 0 0/.06),0 8px 24px rgb(0 0 0/.08);transition:transform .45s var(--spring),box-shadow .3s var(--ease)}
+.fc .im{aspect-ratio:4/3;background:var(--surface-2);overflow:hidden}
+.fc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.fc .b{padding:var(--s4);display:grid;grid-template-columns:1fr auto;gap:4px var(--s3);align-items:center;flex:1}
+.fc .nm{font-weight:700;font-size:18px;line-height:1.3;grid-column:1}
+.fc .pr{grid-column:1;font-weight:700;color:var(--muted)}
+.fc .ctl{grid-column:2;grid-row:1/3}
+.fc:active{transform:scale(.97)}
+@media(hover:hover){.fc:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgb(0 0 0/.06),0 18px 40px rgb(0 0 0/.14)}.fc:hover img{transform:scale(1.05)}}
+.rail-nav{display:none;justify-content:flex-end;gap:var(--s2)}
+@media(min-width:820px){.rail{grid-auto-columns:calc((100% - 3*var(--s4))/3.3)}.rail-nav{display:flex}.rail-nav .icon-btn{background:var(--surface);box-shadow:var(--sh-md)}}
+/* media rows (photo thumbnails) */
+.mlist{display:grid;gap:var(--s3)}
+@media(min-width:900px){.mlist{grid-template-columns:1fr 1fr}}
+.mrow{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:2px var(--s3);align-items:center;padding:var(--s3);background:var(--surface);border-radius:22px;position:relative;
+transition:transform .35s var(--spring),box-shadow .3s var(--ease)}
+.mrow .th{grid-row:1/4;width:84px;height:84px;border-radius:16px;object-fit:cover;background:var(--surface-2);display:grid;place-items:center;color:var(--primary)}
+.mrow .th .ico{width:30px;height:30px;stroke-width:1.5}
+.mrow .nm{font-weight:700;font-size:17px;line-height:1.35;align-self:end}
+.mrow .ds{font-size:15px;color:var(--muted);line-height:1.4}
+.mrow .pr{font-weight:700;font-size:16px;align-self:start}
+.mrow .ctl{grid-column:3;grid-row:1/4}
+.mrow.has{box-shadow:inset 0 0 0 2px var(--primary)}
+@media(hover:hover){.mrow:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(0 0 0/.08)}}
+.ph .group-h h3{font-size:22px!important}
+.ph #items .list:not(.mlist){display:none}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.rv.in{opacity:1;transform:none}
+/* fly-to-cart dot */
+.fly{position:fixed;z-index:60;width:22px;height:22px;border-radius:50%;background:var(--primary);pointer-events:none;box-shadow:0 4px 12px rgb(0 0 0/.25)}
+/* booking: step indicator + day/time chips */
+.steps{display:flex;gap:var(--s2);list-style:none;margin:0 0 var(--s4);padding:0;counter-reset:st}
+.steps li{flex:1;counter-increment:st;font-size:15px;font-weight:600;color:var(--muted);display:grid;gap:6px}
+.steps li::before{content:"";height:4px;border-radius:2px;background:var(--surface-2);transition:background .4s var(--ease)}
+.steps li.on{color:var(--text)}.steps li.on::before{background:var(--primary)}
+.daychips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px}
+.daychips button{min-height:64px;border-radius:16px;background:var(--surface);border:1.5px solid var(--outline);display:grid;place-items:center;align-content:center;gap:0;font:inherit;color:var(--text);cursor:pointer;
+transition:background .2s var(--ease),transform .3s var(--spring)}
+.daychips button b{font-size:17px}.daychips button span{font-size:14px;color:var(--muted)}
+.daychips button[aria-checked="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.daychips button[aria-checked="true"] span{color:var(--primary-ink)}
+.daychips button:active{transform:scale(.95)}
+.ph .date-field,.ph .field.time-field{display:none}
+.sigart{height:150px;margin:calc(var(--s2)*-1) 0 var(--s3);display:grid;place-items:center}.sigart .art{height:100%;width:auto;max-width:100%}
+.ph .svc-field{display:none}
+/* popular style lays .list out as a ticket grid: media lists are a plain stack */
+.ph #items .list.mlist{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);background:none;overflow:visible}
+@media(min-width:900px){.ph #items .list.mlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ph .mrow>*{min-width:0}
+.ph .mrow .ctl{justify-self:end}
+/* v7-r3: art hero, 48px targets, wider desktop, roomier actions */
+.phm.artm{background:radial-gradient(120% 90% at 50% 30%,var(--surface) 0%,var(--tonal) 55%,var(--surface-2) 100%)}
+.phm.artm::after{background:linear-gradient(to top,color-mix(in srgb,var(--bg) 92%,transparent) 0%,transparent 45%)}
+.phm.artm .pz{display:grid;place-items:center;padding:var(--s6) var(--s6) 130px}
+.phm.artm .pz .art{width:min(100%,460px);height:100%}
+.phm.artm .ov{color:var(--text)}.phm.artm .ov h1.name{color:var(--text)!important;text-shadow:none}
+.ph .chip{min-height:48px}
+.ph .add{min-height:48px;min-width:48px;padding-inline:16px}
+.ph .step{min-height:48px}
+.ph .tagline{line-height:1.5}
+@media(min-width:820px){
+.ph .wrap{max-width:1200px}
+.ph .hero-copy{grid-template-columns:minmax(0,1fr) minmax(420px,480px)!important}
+.ph .cta-wrap{display:grid;gap:var(--s3)}
+.ph .actions .act{min-width:120px}
+}
+@media(min-width:1180px){.ph #items .list.mlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* image credits */
+.credits{flex-basis:100%;font-size:14px;color:var(--muted)}
+.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.credits ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
+.credits a{color:inherit}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.phm img{animation:none}}
+.art .p{fill:var(--primary)}.art .a{fill:var(--accent)}.art .s{fill:var(--surface)}.art .s2{fill:var(--surface-2)}.art .t{fill:var(--text)}.art .b{fill:var(--bg)}.art .m{fill:var(--muted)}.art .o,.art .op,.art .oa,.art .os{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.art .o{stroke:var(--text)}.art .op{stroke:var(--primary)}.art .oa{stroke:var(--accent)}.art .os{stroke:var(--surface)}.art .sh{fill:#000;fill-opacity:.16}
+/* v6-r2: per-site display font only on the business name; section titles in the body face */
+.has-fd h2,.has-fd h3,.has-fd .group-h h3,.has-fd .chip,.has-fd .qhead b{font-family:var(--body)!important;font-weight:700!important;letter-spacing:0}
+h1.name{word-spacing:.16em}
+.long-name h1.name{font-size:clamp(32px,9.6vw,54px)!important;line-height:1.2}
+@media(min-width:820px){[data-style="clinic"] .hero-copy{align-self:center}}
+#items>.list,#items>div:only-child{grid-column:1/-1}
+#items .row .nm{align-items:flex-end}
+#items .list{grid-auto-rows:auto}
+.ds{font-size:15px}
+.has-art .qmotif{width:min(100%,290px);height:205px}
+@media(min-width:820px){.has-art .hero-grid{min-height:0}.has-art:not([data-style="clinic"]) .stage{height:340px}.has-art .hero{padding-bottom:0}}
+
+.sig>.art{position:absolute;inset:0;width:100%;height:100%}
+.has-art .sig{scale:1}
+.has-art:not([data-style="clinic"]) .stage{perspective:none}
+@media(max-width:819px){.has-art:not([data-style="clinic"]) .stage{height:210px;margin:0 0 var(--s2)}.has-art .stage::after{display:none}}
+@media(min-width:820px){.has-art:not([data-style="clinic"]) .stage{height:400px}}
+.has-art .qmotif{width:220px;height:165px;border-radius:0;background:none;margin:calc(var(--s2)*-1) auto 0}
+.has-art .qmotif .art{width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.sig,.tray{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body *{visibility:hidden}#qrSheet,#qrSheet *{visibility:visible}#qrSheet{position:absolute;inset:0;transform:none;background:#fff;color:#000;box-shadow:none}#qrSheet .no-print{display:none!important}}
 </style>
@@ -322,7 +458,7 @@ box-shadow:0 0 0 6px #3b3430,0 30px 60px -10px #000}
 
 <script>
 /* =========================== CONFIG — edit this only =========================== */
-const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شيف شافي","nameEn":"Chef Shafi","logoEmoji":"🍽️","tagline":"مأكولات شرقية وغربية، مشاوي، وحلويات","city":"إدلب · الدانا وسرمدا","address":"مدينة الدانا، أوتستراد حلب – باب الهوى","mapsUrl":"","phone":"+963965557635","whatsapp":"963965557635","siteUrl":"https://mereyani.github.io/demos/chef-shafi/","currency":"$","decimals":2,"priceNote":"الأسعار بالدولار من المنيو الإلكتروني للمطعم، وقد تتغير.","delivery":{"enabled":true,"note":"التوصيل متاح — الأجرة حسب المنطقة. ولائم خارجية وشحن للمحافظات عند الطلب."},"theme":{"primary":"#E2572B","primaryInk":"#1E1A17","accent":"#F2B33D","bg":"#1E1A17","surface":"#2B2420","surface2":"#352C27","text":"#EDE3D6","muted":"#CBBDAC","line":"#37322e","tonal":"#482c22","field":"#827a72","outline":"#827a72"},"hours":{"0":[["10:00","00:00"]],"1":[["10:00","00:00"]],"2":[["10:00","00:00"]],"3":[["10:00","00:00"]],"4":[["10:00","00:00"]],"5":[["10:00","00:00"]],"6":[["10:00","00:00"]]},"categories":[{"id":"c14897","name":"وجبات غربية"},{"id":"c14900","name":"فخارات وطبخ شرقي"},{"id":"c14899","name":"كبب ومشاوي"},{"id":"c14904","name":"مناسف"},{"id":"c14898","name":"مقبلات"},{"id":"c14901","name":"وجبات مشاوي"},{"id":"c14902","name":"بيتزا جامبو"},{"id":"c14913","name":"بيتزا شخص واحد"},{"id":"c14903","name":"مأكولات بحرية"},{"id":"c16142","name":"مشروبات ساخنة"},{"id":"c14906","name":"وجبات فطور"},{"id":"c14907","name":"بوظة وحلويات"},{"id":"c14908","name":"كوكتيل وعصائر"},{"id":"c14905","name":"مشروبات باردة"}],"items":[],"services":[],"bookingTimes":[],"branches":[{"name":"فرع الدانا","address":"مدينة الدانا، أوتستراد حلب – باب الهوى","whatsapp":"963965557635","mapsUrl":""},{"name":"فرع سرمدا الجديدة","address":"سرمدا الجديدة، مقابل الحديقة","whatsapp":"963981296725","mapsUrl":""}],"I":[["i59217","c14897","اوسكار تشيز",6.4],["i59218","c14897","بروستد مسحب",6.15],["i59219","c14897","سبايسي",6.15],["i59220","c14897","وجبة نصف بروستد",6.4],["i59221","c14897","كريسبي",6.15],["i59222","c14897","وجبة تشيكن مارغريتا",6.4],["i59223","c14897","تيكا تشيكن",6.25],["i59224","c14897","ستيك دجاج",6.25],["i59225","c14897","فاهيتا",6.4],["i59226","c14897","غوردن بلو",6.4],["i59227","c14897","وجبة باربكيو",6.4],["i59228","c14897","وجبة الشيف",6.4],["i59229","c14897","وجبة الشيف اكسترا",6.9],["i59230","c14897","زنجر حار",6.15],["i59231","c14897","تشيكن تشاينيز",6.4],["i59232","c14897","مكسيكانو",6.4],["i59233","c14897","شاورما بانيه",6.4],["i59234","c14897","بوب كورن",6.15],["i59235","c14897","وجبة شاورما دجاج",5.9],["i59236","c14897","وجبة شاورما اكسترا",6.9],["i59237","c14897","اسكالوب",6.25],["i59238","c14897","برغر دجاج بانيه",5.5],["i59239","c14897","فرانسيسكو برغر",6.8],["i59240","c14897","برغر زنجر",6.5],["i59241","c14897","اسكندر كباب",7.8],["i59242","c14897","قاورما خاروف",7.55],["i59243","c14897","برغر خاروف",6.8],["i59244","c14897","شاورما خاروف",8.0],["i59434","c14897","فيلادفيا خاروف",7.5],["i59431","c14900","وجبة لحم بعجين دبس رمان",6.25],["i59435","c14900","سجق فخارة مع جبنة",7.35],["i59448","c14900","وجبة سفرجلية",7.85],["i59300","c14900","وجبة معجوقة على الحطب",8.35],["i59301","c14900","كبة ب لبنية",6.7],["i59302","c14900","فخارة معجوقة",8.3],["i59303","c14900","قرمان مع موزات خاروف",7.45],["i59304","c14900","فخارة كباب بانجان",8.3],["i59305","c14900","وجبة مارينا",8.35],["i59306","c14900","فخارة كباب حلبي",7.4],["i59307","c14900","وجبة يبرق",8.95],["i59308","c14900","طوشكا",8.0],["i59309","c14900","كفتة",7.4],["i59310","c14900","شرحات مع خضار",7.35],["i59311","c14900","مندي مع موزات خاروف",8.5],["i59312","c14900","وجبة لحمة بكرز",7.7],["i59313","c14900","مندي مع شيش",4.85],["i59314","c14900","وجبة منسف رز وفريكة خاروف",8.5],["i59315","c14900","وجبة رز وبازيلا مع موزات",8.85],["i59316","c14900","وجبة لحم بعجين",6.25],["i59317","c14900","وجبة رز وبازيلا مع لحمة ناعمة",8.85],["i59318","c14900","وجبة رز مع مكسيكانو",6.0],["i59284","c14899","شرحات عالسيخ",27.0],["i59285","c14899","قرص كبة طرابلسية",1.6],["i59286","c14899","كباب حلبي",25.0],["i59287","c14899","شيش طاووق",13.0],["i59288","c14899","قرص كبة مشوية",1.7],["i59289","c14899","كباب بانجان كغ",25.0],["i59290","c14899","شاورما خاروف كغ",27.0],["i59291","c14899","كباب خشخاش كغ",25.0],["i59292","c14899","لحم بعجين كغ",13.0],["i59293","c14899","عش البلبل سمن حيواني كغ",17.0],["i59294","c14899","كبة قصابية كغ",25.0],["i59449","c14899","لحمة بالصينية",28.0],["i59454","c14899","كباب بالفطر",26.0],["i63324","c14899","فروجة مشوية",10.5],["i63325","c14899","كتف خاروف",50.0],["i63338","c14899","شرحات خاروف مطفاية كغ",28.0],["i59453","c14904","منسف فخد مشوي",13.0],["i63322","c14904","منسف رز مع شاورما",12.0],["i63323","c14904","منسف مندي مع فروجة مشوية",12.0],["i59339","c14904","منسف 1 كغ لحمة بكرز",28.0],["i59340","c14904","منسف رز وفريكة 2 كغ لحم خاروف مشفى",52.0],["i59341","c14904","منسف رز مع 1 كيلو لحم خاروف مشفى",25.0],["i59342","c14904","منسف يبرق 1 كغ لحم خاروف مشفى",30.0],["i59343","c14904","منسف اردني 1 كغ لحم خاروف مشفى",25.0],["i59344","c14904","منسف مندي مع 4 فخد",12.0],["i59345","c14904","منسف رز خاروف مشكل",25.0,"حسب وزن الخاروف * 25 $"],["i59346","c14904","منسف خاروف يبرق",27.0,"حسب وزن الخاروف *27$"],["i59347","c14904","منسف مندي مع 1 كغ شيش طاووق",12.0],["i59246","c14898","سلطة شرقية",1.45],["i59247","c14898","صحن بطاطا صغير",2.2],["i59248","c14898","صحن بطاطا ويدجز",2.2],["i59249","c14898","سلطة جرجير",1.45],["i59250","c14898","فتوش",1.35],["i59251","c14898","صحن مقبلات مشكل",1.3],["i59252","c14898","يالنجي",3.8],["i59253","c14898","تبولة",1.65],["i59254","c14898","كبة نيه",1.6],["i59255","c14898","كبة نيه مع هبره",3.0],["i59256","c14898","برك جبنة",0.75],["i59257","c14898","حمص",1.3],["i59258","c14898","متبل",1.3],["i59259","c14898","محمرة",1.1],["i59260","c14898","سلطة سيزر",1.7],["i59261","c14898","بطاطا شيبس",1.45],["i59262","c14898","لبن بخيار",0.6],["i59263","c14898","صحن سرفيس",0.9],["i59264","c14898","سلطة كول سلو",1.0],["i59265","c14898","شوربة كريم فطر + ذرة +بصل",1.35],["i59266","c14898","سلطة زيتون",1.45],["i59267","c14898","صحن فرنسي",6.6],["i59268","c14898","بابا غنوج",1.1],["i59269","c14898","كبة نية مع خضار",1.5],["i59319","c14901","وجبة كباب خاروف 300 غرام",8.25],["i59320","c14901","وجبة فتايل خاروف عالسيخ 250 غرام",7.75],["i59321","c14901","وجبة شرحات خاروف عالسيخ 250 غرام",7.75],["i59322","c14901","وجبة شيش 300 غرام",4.85],["i59323","c14902","بيتزا خضار",8.1],["i59324","c14902","بيتزا فصول",8.1],["i59325","c14902","بيتزا فطر",8.1],["i59326","c14902","بيتزا مارغريتا",8.1],["i59327","c14902","بيتزا شاورما",9.1],["i59328","c14902","بيتزا دجاج مدخن",9.1],["i59329","c14902","بيتزا سجق",9.1],["i59330","c14902","بيتزا ذرة جامبو",8.1],["i59331","c14913","بيتزا خضار",3.25],["i59332","c14913","بيتزا فصول",3.25],["i59333","c14913","بيتزا ايطالي",3.25],["i59334","c14913","بيتزا ذرة",3.25],["i59335","c14913","بيتزا فطر",3.6],["i59336","c14913","بيتزا دجاج مدخن",3.8],["i59337","c14913","بيتزا شاورما",3.8],["i59338","c14913","بيتزا سجق دجاج",3.8],["i59445","c14903","وجبة قريدس بانيه",13.0],["i59446","c14903","سمك اجاج كغ",19.0],["i63326","c14903","سمك سلمون كغ",26.0],["i63327","c14903","سمك براق كغ",21.0],["i63328","c14903","قريدس فخارة",11.5],["i63333","c16142","لوتس",2.0],["i63334","c16142","هوت شوكلت",2.0],["i63335","c16142","اسبريسو",1.0],["i63336","c16142","اسبريسو امريكانا",1.0],["i63337","c16142","كابتشينو",2.0],["i59443","c14906","مربى فريز",1.15],["i59444","c14906","مربى مشمش",1.15],["i63329","c14906","فطيرة جبنة",1.5],["i63330","c14906","فطيرة زعتر",1.0],["i63331","c14906","فطيرة محمرة",1.0],["i63332","c14906","فطيرة لبنة مع خضار",1.5],["i59353","c14906","زيت وزعتر",1.25],["i59354","c14906","صحن عسل",2.35],["i59355","c14906","صحن سمن حيواني",2.65],["i59356","c14906","صحن سمن عربي",1.8],["i59357","c14906","وجبة فطور مشكلة",4.4],["i59358","c14906","صحن نوتيلا",1.8],["i59359","c14906","مامونية مع قشطة وجبنة",4.15],["i59360","c14906","صحن قشطة",1.8],["i59361","c14906","زيتون",0.7],["i59362","c14906","عطون",0.7],["i59363","c14906","صحن زبدة",1.25],["i59364","c14906","صحن بيض مقلي 4 بيضات",1.25],["i59365","c14906","جبنة اسطنبولية",2.15],["i59366","c14906","صحن مرتديلا",1.55],["i59392","c14907","وجبة كنافة بالقشطة",2.5],["i59394","c14907","كنافة بالقشطة مع فستق حلبي",4.0],["i59395","c14907","كنافة مع بوظة",3.5],["i59396","c14907","كنافة بالجبنة",3.5],["i59397","c14907","كاتو جلاكسي",1.25],["i59398","c14907","كلير",1.25],["i59399","c14907","فوندان شوكولا مع ايس كريم",2.5],["i59400","c14907","براونيز مع ايس كريم",2.5],["i59401","c14907","صحن حلاوة الجبن",2.5],["i59402","c14907","حلاوة الجبن مع دق عربي",2.75],["i59403","c14907","صحن معجوقة بالقشطة",2.35],["i59404","c14907","صحن معجوقة مع بوظة",2.75],["i59405","c14907","صحن وربات بالقشطة",2.25],["i59406","c14907","صحن حلو عربي 100 غرام",4.0],["i59407","c14907","صحن هريسة الباشا",3.5],["i59370","c14907","صحن بوظة دق عربي",2.5],["i59371","c14907","صحن بوظة دق عربي اكسترا",4.0],["i59372","c14907","صحن بوظة مشكلة",2.25],["i59373","c14907","بوظة ايطالية",2.25],["i59374","c14907","هيطلية مع دق عربي",2.5],["i59375","c14907","كاتمير بالجبنة والفستق",4.0],["i59376","c14907","كاتمير بالقشطة والفستق",4.0],["i59377","c14907","كريب جلاكسي",3.25],["i59378","c14907","كريب شوكولا",3.25],["i59379","c14907","كريب الشيف",3.25],["i59380","c14907","كريب شوكولا وفواكه",3.25],["i59381","c14907","كريب شوكولا وفريز",3.25],["i59382","c14907","وافل شوكولا",3.0],["i59383","c14907","وافل شوكولا وموز ومكسرات",3.0],["i59384","c14907","وافل شوكولا مع ايس كريم",3.0],["i59385","c14907","وافل شوكولا وفواكه",3.0],["i59386","c14907","وافل شوكولا وفريز",3.0],["i59387","c14907","وافل جلاكسي",3.0],["i59388","c14907","وافل شوكولا وموز",3.0],["i59389","c14907","وافل عسل ومكسرات",3.5],["i59390","c14907","نابلسية ناعمة",3.0],["i59391","c14907","نابلسية مع بوظة",4.0],["i59408","c14908","كوكتيل حليب وموز",2.5],["i59409","c14908","كوكتيل فواكه",2.5],["i59410","c14908","وجبة جبنة",1.9],["i59411","c14908","فرابيه نسكافيه",2.25],["i59412","c14908","فرابيه شوكولا",2.25],["i59413","c14908","افوكادو",4.0],["i59414","c14908","افوكادو اكسترا",4.65],["i59415","c14908","كوكتيل فرولاتو",2.25],["i59416","c14908","سلطة فواكه",3.25],["i59417","c14908","سلطة كيندر",3.5],["i59418","c14908","شوكولامو",2.5],["i59419","c14908","سلطة شوكولا",3.5],["i59420","c14908","سموزي ليمون ونعناع",2.0],["i59421","c14908","مستحلب اللوز",2.0],["i59422","c14908","ميلك شيك فريز",2.25],["i59423","c14908","ميلك شيك شوكولا",2.25],["i59424","c14908","عصير رمان",2.0],["i59425","c14908","عصير برتقال طبيعي",2.0],["i59426","c14908","عصير جزر",2.0],["i59427","c14908","عصير كرز طبيعي",2.0],["i59428","c14908","عصير اناناس طبيعي",2.0],["i59439","c14908","عصير ليمون",2.1],["i59451","c14908","عصير فريز",2.0],["i59348","c14905","كولا كينزا",0.55],["i59349","c14905","عيران شيف شافي",0.5],["i59350","c14905","مياه غازية",0.25],["i59352","c14905","ماء صغير",0.2]]};
+const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شيف شافي","nameEn":"Chef Shafi","logoEmoji":"🍽️","tagline":"مشاوي ومأكولات شرقية وغربية وحلويات","city":"إدلب · الدانا وسرمدا","address":"مدينة الدانا، أوتستراد حلب – باب الهوى","mapsUrl":"","phone":"+963965557635","whatsapp":"963965557635","siteUrl":"https://mereyani.github.io/demos/chef-shafi/","currency":"$","decimals":2,"priceNote":"الأسعار بالدولار من المنيو الإلكتروني للمطعم، وقد تتغير.","delivery":{"enabled":true,"note":"التوصيل متاح — الأجرة حسب المنطقة. ولائم خارجية وشحن للمحافظات عند الطلب."},"theme":{"primary":"#E2572B","accent":"#F2B33D","bg":"#1E1A17","text":"#EDE3D6","surface":"#2c2825","surface2":"#35302c","muted":"#b7afa4","primaryInk":"#111111","line":"#37322e","dark":true,"tonal":"#493026","field":"#837c75","outline":"#837c75"},"hours":{"0":[["10:00","00:00"]],"1":[["10:00","00:00"]],"2":[["10:00","00:00"]],"3":[["10:00","00:00"]],"4":[["10:00","00:00"]],"5":[["10:00","00:00"]],"6":[["10:00","00:00"]]},"categories":[{"id":"c14897","name":"وجبات غربية"},{"id":"c14900","name":"فخارات وطبخ شرقي"},{"id":"c14899","name":"كبب ومشاوي"},{"id":"c14904","name":"مناسف"},{"id":"c14898","name":"مقبلات"},{"id":"c14901","name":"وجبات مشاوي"},{"id":"c14902","name":"بيتزا جامبو"},{"id":"c14913","name":"بيتزا شخص واحد"},{"id":"c14903","name":"مأكولات بحرية"},{"id":"c16142","name":"مشروبات ساخنة"},{"id":"c14906","name":"وجبات فطور"},{"id":"c14907","name":"بوظة وحلويات"},{"id":"c14908","name":"كوكتيل وعصائر"},{"id":"c14905","name":"مشروبات باردة"}],"items":[],"services":[],"bookingTimes":[],"branches":[{"name":"فرع الدانا","address":"مدينة الدانا، أوتستراد حلب – باب الهوى","whatsapp":"963965557635","mapsUrl":""},{"name":"فرع سرمدا الجديدة","address":"سرمدا الجديدة، مقابل الحديقة","whatsapp":"963981296725","mapsUrl":""}],"fd":"Lalezar","hoursEst":true,"art":"<svg class=\"art\" viewBox=\"0 0 240 180\"><ellipse class=\"sh\" cx=\"120\" cy=\"163\" rx=\"106\" ry=\"6\"/><g fill=\"#d9cbb8\"><circle cx=\"102\" cy=\"36\" r=\"17\"/><circle cx=\"120\" cy=\"27\" r=\"19\"/><circle cx=\"138\" cy=\"36\" r=\"17\"/><path d=\"M96 42h48l-4 22h-40z\"/></g><g fill=\"#f6efe4\"><circle cx=\"100\" cy=\"35\" r=\"15\"/><circle cx=\"117\" cy=\"26\" r=\"17\"/><circle cx=\"134\" cy=\"35\" r=\"14\"/><path d=\"M98 42h40l-4 22h-34z\"/></g><rect x=\"100\" y=\"60\" width=\"40\" height=\"14\" rx=\"3\" fill=\"#e8dccb\"/><path d=\"M112 63v8m8-8v8m8-8v8\" stroke=\"#cdbda6\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M58 104q-6-8 0-14t0-12M80 102q-6-8 0-14t0-12\" class=\"o\" opacity=\".35\"/><rect x=\"16\" y=\"140\" width=\"208\" height=\"16\" rx=\"8\" fill=\"#6b3f22\"/><rect x=\"16\" y=\"130\" width=\"208\" height=\"18\" rx=\"9\" fill=\"#a8693a\"/><path d=\"M30 140h40m50-4h30m20 6h36\" stroke=\"#8d5530\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"rotate(-8 70 124)\"><path d=\"M22 120h100M22 136h100\" stroke=\"#c9c2b8\" stroke-width=\"3\" stroke-linecap=\"round\"/><g fill=\"#8a3e1c\"><rect x=\"34\" y=\"112\" width=\"16\" height=\"16\" rx=\"5\"/><rect x=\"72\" y=\"112\" width=\"16\" height=\"16\" rx=\"5\"/><rect x=\"42\" y=\"128\" width=\"16\" height=\"16\" rx=\"5\"/><rect x=\"80\" y=\"128\" width=\"16\" height=\"16\" rx=\"5\"/></g><g class=\"p\"><rect x=\"53\" y=\"113\" width=\"16\" height=\"14\" rx=\"5\"/><rect x=\"91\" y=\"113\" width=\"14\" height=\"14\" rx=\"5\"/><rect x=\"61\" y=\"129\" width=\"16\" height=\"14\" rx=\"5\"/><rect x=\"30\" y=\"129\" width=\"10\" height=\"14\" rx=\"4\"/></g><path d=\"M38 116l5 8m3-8l3 5m27-5l5 8m3-8l3 5m-38 11l5 8m3-8l3 5m27-5l5 8m3-8l3 5\" stroke=\"#3a1a0c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><ellipse cx=\"172\" cy=\"133\" rx=\"44\" ry=\"10\" fill=\"#bfb3a3\"/><ellipse cx=\"172\" cy=\"131\" rx=\"44\" ry=\"9\" fill=\"#efe6d8\"/><path fill=\"#c4621a\" d=\"M142 112v16a30 8 0 0 0 60 0v-16z\"/><ellipse cx=\"172\" cy=\"112\" rx=\"30\" ry=\"8\" fill=\"#ea8a2c\"/><path d=\"M150 112q8-3 14 0m6-4q8-2 14 1m-26 6q8 2 16-1\" stroke=\"#c4621a\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M146 118q2 8 10 10m28-2q8-2 12-8\" stroke=\"#f7ab55\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/><g fill=\"#8db04a\"><circle cx=\"164\" cy=\"110\" r=\"2.5\"/><circle cx=\"176\" cy=\"114\" r=\"2.5\"/><circle cx=\"182\" cy=\"108\" r=\"2\"/><circle cx=\"160\" cy=\"115\" r=\"2\"/></g></svg>","photos":{"hero":"kofta-1","feat":["i59217","i59218","i59431","i59301","i63324","i59342"]},"credits":[{"t":"Baklava close up showing layers of filo pastry, filled with ","by":"Aaron Jorbin","l":"CC0","u":"https://wordpress.org/photos/photo/34364bf44a/"},{"t":"Chicken burger, garnished with cheese, red onion and lettuce","by":"Shipon Karmakar","l":"CC0","u":"https://wordpress.org/photos/photo/31865c7d75/"},{"t":"Vegan Burger, Ain Soph Soar","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5940471/vegan-burger-ain-soph-soar-tokyo-japan"},{"t":"Fried fish sandwich cabbage coleslaw","by":"","l":"CC0","u":"https://www.rawpixel.com/image/3304094/free-photo-image-sandwich-fried-chicken-slider-burger"},{"t":"Cheesecake Cake","by":"Valeria Boltneva","l":"CC0","u":"https://stocksnap.io/photo/cheesecake-cake-BTS87FY8YX"},{"t":"Green Pistachio Cake","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5969529/green-pistachio-cake"},{"t":"Free sweet strawberry crepe image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5904965/photo-image-public-domain-fruit-food"},{"t":"Close British pancake layers","by":"","l":"CC0","u":"https://www.rawpixel.com/image/6034337/photo-image-public-domain-food-free"},{"t":"Free crepe image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5913389/free-crepe-image-public-domain-food-cc0-photo"},{"t":"heritage village fatayer","by":"goodiesfirst","l":"CC BY 2.0","u":"https://www.flickr.com/photos/49215102@N00/11389764333"},{"t":"fattoush","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5951781/free-public-domain-cc0-photo"},{"t":"Fried Chicken","by":"Mike Moloney","l":"CC0","u":"https://stocksnap.io/photo/fried-chicken-VYTEWBJEXM"},{"t":"fried-chicken","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5936996/free-public-domain-cc0-photo"},{"t":"Free fried chickens image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5907184/photo-image-public-domain-food-free"},{"t":"Free french fries image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5901512/free-french-fries-image-public-domain-cc0-photo"},{"t":"Free french fries image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5914579/image-public-domain-food-free"},{"t":"Free french fries image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5914552/image-public-domain-food-free"},{"t":"dolma, stuffed grape leaves, turkish and greek cuisine","by":"lesya761","l":"CC BY-SA 2.0","u":"https://www.flickr.com/photos/128268906@N07/17001876292"},{"t":"dolma, stuffed grape leaves, turkish and greek cuisine","by":"lesya761","l":"CC BY-SA 2.0","u":"https://www.flickr.com/photos/128268906@N07/16383189813"},{"t":"Stuffed grape leaves","by":"pelican","l":"CC BY-SA 2.0","u":"https://www.flickr.com/photos/85936780@N00/4424995576"},{"t":"A platter of Al Faham chicken (Green Chili and Honey Chili f","by":"Bigul Malayi","l":"CC0","u":"https://wordpress.org/photos/photo/762680fd59/"},{"t":"mixed-grill","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5963648/free-public-domain-cc0-photo"},{"t":"Grilled Food","by":"Malidate Van","l":"CC0","u":"https://stocksnap.io/photo/grilled-food-FWJC3SUNGR"},{"t":"Free top hummus white plate","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5921833/photo-image-public-domain-food-pizza"},{"t":"Small hummus plate","by":"illustir","l":"CC BY 2.0","u":"https://www.flickr.com/photos/12505664@N00/27816796763"},{"t":"Free top hummus white plate","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5921833/photo-image-public-domain-food-pizza"},{"t":"Free barbecue skewers image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5913679/image-light-public-domain-blue"},{"t":"Free falafel mash potato image","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5911006/image-public-domain-food-branch"},{"t":"Knafah, Knafeh","by":"watashiwani","l":"CC BY-SA 2.0","u":"https://www.flickr.com/photos/11316976@N00/2054754362"},{"t":"middle-eastern","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5957301/free-public-domain-cc0-photo"},{"t":"Coffee Latte","by":"Drew Coffman","l":"CC0","u":"https://stocksnap.io/photo/coffee-latte-D322D377AD"},{"t":"Summer Cocktail","by":"Tim Sullivan","l":"CC0","u":"https://stocksnap.io/photo/summer-cocktail-HGO20PXZVV"},{"t":"Full Drinking Glass With Slice of Lime - Credit to http://ho","by":"Homedust","l":"CC BY 2.0","u":"https://www.flickr.com/photos/159630537@N08/42033707304"},{"t":"Lamb Pizza - Oasis Bakery AUD4","by":"avlxyz","l":"CC BY-SA 2.0","u":"https://www.flickr.com/photos/10559879@N00/4822767249"},{"t":"Zaatar and Labneh Pizza - Oasis Bakery AUD3","by":"avlxyz","l":"CC BY-SA 2.0","u":"https://www.flickr.com/photos/10559879@N00/5067567622"},{"t":"middle-eastern","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5957079/free-public-domain-cc0-photo"},{"t":"A glass of Orange juice","by":"","l":"CC0","u":"https://www.rawpixel.com/image/8718218/glass-orange-juice"},{"t":"Rustic Pizza","by":"Eneida Nieves","l":"CC0","u":"https://stocksnap.io/photo/rustic-pizza-F7EPDH2L1A"},{"t":"Pizza Food","by":"Krzysztof%20Puszczy%u0144ski","l":"CC0","u":"https://stocksnap.io/photo/pizza-food-R0YJRQ45E0"},{"t":"Pizza Cheese","by":"Peter Belch","l":"CC0","u":"https://stocksnap.io/photo/pizza-cheese-L1S7QIJIAT"},{"t":"A mixed beef and chicken shawarma cut in half and served wit","by":"Joan Namunina","l":"CC0","u":"https://wordpress.org/photos/photo/8636a6d0de/"},{"t":"A top-down view of a rectangular platter filled with chicken","by":"Jose Varghese","l":"CC0","u":"https://wordpress.org/photos/photo/7606896716/"},{"t":"Free hot tea glass cup","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5911919/image-public-domain-black-glass"},{"t":"Delicious waffle with chocolate drizzle","by":"","l":"CC0","u":"https://www.rawpixel.com/image/5969002/waffles"},{"t":"Chocolate Cream","by":"Nick Demou","l":"CC0","u":"https://stocksnap.io/photo/chocolate-cream-DQSLCTHBPN"}],"I":[["i59217","c14897","اوسكار تشيز",6.4,"",0,"cake-1"],["i59218","c14897","بروستد مسحب",6.15,"",0,"fried-chicken-1"],["i59219","c14897","سبايسي",6.15],["i59220","c14897","وجبة نصف بروستد",6.4,"",0,"fried-chicken-3"],["i59221","c14897","كريسبي",6.15,"",0,"fried-chicken-2"],["i59222","c14897","وجبة تشيكن مارغريتا",6.4],["i59223","c14897","تيكا تشيكن",6.25],["i59224","c14897","ستيك دجاج",6.25],["i59225","c14897","فاهيتا",6.4],["i59226","c14897","غوردن بلو",6.4],["i59227","c14897","وجبة باربكيو",6.4],["i59228","c14897","وجبة الشيف",6.4],["i59229","c14897","وجبة الشيف اكسترا",6.9],["i59230","c14897","زنجر حار",6.15],["i59231","c14897","تشيكن تشاينيز",6.4,"",0,"tea-1"],["i59232","c14897","مكسيكانو",6.4],["i59233","c14897","شاورما بانيه",6.4],["i59234","c14897","بوب كورن",6.15],["i59235","c14897","وجبة شاورما دجاج",5.9,"",0,"shawarma-1"],["i59236","c14897","وجبة شاورما اكسترا",6.9,"",0,"shawarma-2"],["i59237","c14897","اسكالوب",6.25],["i59238","c14897","برغر دجاج بانيه",5.5,"",0,"burger-3"],["i59239","c14897","فرانسيسكو برغر",6.8,"",0,"burger-2"],["i59240","c14897","برغر زنجر",6.5,"",0,"burger-1"],["i59241","c14897","اسكندر كباب",7.8,"",0,"kebab-2"],["i59242","c14897","قاورما خاروف",7.55],["i59243","c14897","برغر خاروف",6.8],["i59244","c14897","شاورما خاروف",8.0],["i59434","c14897","فيلادفيا خاروف",7.5],["i59431","c14900","وجبة لحم بعجين دبس رمان",6.25,"",0,"manakish-1"],["i59435","c14900","سجق فخارة مع جبنة",7.35],["i59448","c14900","وجبة سفرجلية",7.85],["i59300","c14900","وجبة معجوقة على الحطب",8.35],["i59301","c14900","كبة ب لبنية",6.7,"",0,"kibbeh-1"],["i59302","c14900","فخارة معجوقة",8.3],["i59303","c14900","قرمان مع موزات خاروف",7.45],["i59304","c14900","فخارة كباب بانجان",8.3],["i59305","c14900","وجبة مارينا",8.35],["i59306","c14900","فخارة كباب حلبي",7.4],["i59307","c14900","وجبة يبرق",8.95,"",0,"grape-leaves-1"],["i59308","c14900","طوشكا",8.0],["i59309","c14900","كفتة",7.4],["i59310","c14900","شرحات مع خضار",7.35],["i59311","c14900","مندي مع موزات خاروف",8.5,"",0,"grilled-chicken-1"],["i59312","c14900","وجبة لحمة بكرز",7.7,"",0,"mansaf-1"],["i59313","c14900","مندي مع شيش",4.85],["i59314","c14900","وجبة منسف رز وفريكة خاروف",8.5],["i59315","c14900","وجبة رز وبازيلا مع موزات",8.85],["i59316","c14900","وجبة لحم بعجين",6.25],["i59317","c14900","وجبة رز وبازيلا مع لحمة ناعمة",8.85],["i59318","c14900","وجبة رز مع مكسيكانو",6.0],["i59284","c14899","شرحات عالسيخ",27.0],["i59285","c14899","قرص كبة طرابلسية",1.6],["i59286","c14899","كباب حلبي",25.0],["i59287","c14899","شيش طاووق",13.0],["i59288","c14899","قرص كبة مشوية",1.7],["i59289","c14899","كباب بانجان كغ",25.0],["i59290","c14899","شاورما خاروف كغ",27.0],["i59291","c14899","كباب خشخاش كغ",25.0],["i59292","c14899","لحم بعجين كغ",13.0],["i59293","c14899","عش البلبل سمن حيواني كغ",17.0],["i59294","c14899","كبة قصابية كغ",25.0],["i59449","c14899","لحمة بالصينية",28.0],["i59454","c14899","كباب بالفطر",26.0],["i63324","c14899","فروجة مشوية",10.5,"",0,"grilled-chicken-2"],["i63325","c14899","كتف خاروف",50.0],["i63338","c14899","شرحات خاروف مطفاية كغ",28.0],["i59453","c14904","منسف فخد مشوي",13.0],["i63322","c14904","منسف رز مع شاورما",12.0],["i63323","c14904","منسف مندي مع فروجة مشوية",12.0],["i59339","c14904","منسف 1 كغ لحمة بكرز",28.0],["i59340","c14904","منسف رز وفريكة 2 كغ لحم خاروف مشفى",52.0],["i59341","c14904","منسف رز مع 1 كيلو لحم خاروف مشفى",25.0],["i59342","c14904","منسف يبرق 1 كغ لحم خاروف مشفى",30.0,"",0,"grape-leaves-2"],["i59343","c14904","منسف اردني 1 كغ لحم خاروف مشفى",25.0],["i59344","c14904","منسف مندي مع 4 فخد",12.0],["i59345","c14904","منسف رز خاروف مشكل",25.0,"حسب وزن الخاروف * 25 $"],["i59346","c14904","منسف خاروف يبرق",27.0,"حسب وزن الخاروف *27$",0,"grape-leaves-3"],["i59347","c14904","منسف مندي مع 1 كغ شيش طاووق",12.0],["i59246","c14898","سلطة شرقية",1.45,"",0,"fattoush-1"],["i59247","c14898","صحن بطاطا صغير",2.2,"",0,"fries-1"],["i59248","c14898","صحن بطاطا ويدجز",2.2,"",0,"fries-2"],["i59249","c14898","سلطة جرجير",1.45],["i59250","c14898","فتوش",1.35],["i59251","c14898","صحن مقبلات مشكل",1.3],["i59252","c14898","يالنجي",3.8],["i59253","c14898","تبولة",1.65],["i59254","c14898","كبة نيه",1.6],["i59255","c14898","كبة نيه مع هبره",3.0],["i59256","c14898","برك جبنة",0.75],["i59257","c14898","حمص",1.3,"",0,"hummus-1"],["i59258","c14898","متبل",1.3,"",0,"hummus-2"],["i59259","c14898","محمرة",1.1],["i59260","c14898","سلطة سيزر",1.7],["i59261","c14898","بطاطا شيبس",1.45,"",0,"fries-3"],["i59262","c14898","لبن بخيار",0.6],["i59263","c14898","صحن سرفيس",0.9],["i59264","c14898","سلطة كول سلو",1.0],["i59265","c14898","شوربة كريم فطر + ذرة +بصل",1.35],["i59266","c14898","سلطة زيتون",1.45],["i59267","c14898","صحن فرنسي",6.6],["i59268","c14898","بابا غنوج",1.1,"",0,"hummus-3"],["i59269","c14898","كبة نية مع خضار",1.5],["i59319","c14901","وجبة كباب خاروف 300 غرام",8.25],["i59320","c14901","وجبة فتايل خاروف عالسيخ 250 غرام",7.75],["i59321","c14901","وجبة شرحات خاروف عالسيخ 250 غرام",7.75],["i59322","c14901","وجبة شيش 300 غرام",4.85],["i59323","c14902","بيتزا خضار",8.1,"",0,"pizza-1"],["i59324","c14902","بيتزا فصول",8.1,"",0,"pizza-2"],["i59325","c14902","بيتزا فطر",8.1,"",0,"pizza-3"],["i59326","c14902","بيتزا مارغريتا",8.1],["i59327","c14902","بيتزا شاورما",9.1],["i59328","c14902","بيتزا دجاج مدخن",9.1],["i59329","c14902","بيتزا سجق",9.1],["i59330","c14902","بيتزا ذرة جامبو",8.1],["i59331","c14913","بيتزا خضار",3.25],["i59332","c14913","بيتزا فصول",3.25],["i59333","c14913","بيتزا ايطالي",3.25],["i59334","c14913","بيتزا ذرة",3.25],["i59335","c14913","بيتزا فطر",3.6],["i59336","c14913","بيتزا دجاج مدخن",3.8],["i59337","c14913","بيتزا شاورما",3.8],["i59338","c14913","بيتزا سجق دجاج",3.8],["i59445","c14903","وجبة قريدس بانيه",13.0],["i59446","c14903","سمك اجاج كغ",19.0],["i63326","c14903","سمك سلمون كغ",26.0,"",0,"grilled-fillet-1"],["i63327","c14903","سمك براق كغ",21.0],["i63328","c14903","قريدس فخارة",11.5],["i63333","c16142","لوتس",2.0],["i63334","c16142","هوت شوكلت",2.0],["i63335","c16142","اسبريسو",1.0],["i63336","c16142","اسبريسو امريكانا",1.0],["i63337","c16142","كابتشينو",2.0,"",0,"latte-1"],["i59443","c14906","مربى فريز",1.15],["i59444","c14906","مربى مشمش",1.15],["i63329","c14906","فطيرة جبنة",1.5,"",0,"fatayer-2"],["i63330","c14906","فطيرة زعتر",1.0,"",0,"manakish-2"],["i63331","c14906","فطيرة محمرة",1.0],["i63332","c14906","فطيرة لبنة مع خضار",1.5],["i59353","c14906","زيت وزعتر",1.25],["i59354","c14906","صحن عسل",2.35],["i59355","c14906","صحن سمن حيواني",2.65],["i59356","c14906","صحن سمن عربي",1.8],["i59357","c14906","وجبة فطور مشكلة",4.4],["i59358","c14906","صحن نوتيلا",1.8],["i59359","c14906","مامونية مع قشطة وجبنة",4.15],["i59360","c14906","صحن قشطة",1.8],["i59361","c14906","زيتون",0.7],["i59362","c14906","عطون",0.7],["i59363","c14906","صحن زبدة",1.25],["i59364","c14906","صحن بيض مقلي 4 بيضات",1.25],["i59365","c14906","جبنة اسطنبولية",2.15],["i59366","c14906","صحن مرتديلا",1.55],["i59392","c14907","وجبة كنافة بالقشطة",2.5,"",0,"knafeh-1"],["i59394","c14907","كنافة بالقشطة مع فستق حلبي",4.0],["i59395","c14907","كنافة مع بوظة",3.5],["i59396","c14907","كنافة بالجبنة",3.5],["i59397","c14907","كاتو جلاكسي",1.25,"",0,"cake-4"],["i59398","c14907","كلير",1.25],["i59399","c14907","فوندان شوكولا مع ايس كريم",2.5],["i59400","c14907","براونيز مع ايس كريم",2.5],["i59401","c14907","صحن حلاوة الجبن",2.5],["i59402","c14907","حلاوة الجبن مع دق عربي",2.75],["i59403","c14907","صحن معجوقة بالقشطة",2.35],["i59404","c14907","صحن معجوقة مع بوظة",2.75],["i59405","c14907","صحن وربات بالقشطة",2.25],["i59406","c14907","صحن حلو عربي 100 غرام",4.0,"",0,"baklava-1"],["i59407","c14907","صحن هريسة الباشا",3.5],["i59370","c14907","صحن بوظة دق عربي",2.5],["i59371","c14907","صحن بوظة دق عربي اكسترا",4.0],["i59372","c14907","صحن بوظة مشكلة",2.25],["i59373","c14907","بوظة ايطالية",2.25],["i59374","c14907","هيطلية مع دق عربي",2.5],["i59375","c14907","كاتمير بالجبنة والفستق",4.0],["i59376","c14907","كاتمير بالقشطة والفستق",4.0],["i59377","c14907","كريب جلاكسي",3.25,"",0,"crepe-1"],["i59378","c14907","كريب شوكولا",3.25,"",0,"crepe-2"],["i59379","c14907","كريب الشيف",3.25,"",0,"crepe-3"],["i59380","c14907","كريب شوكولا وفواكه",3.25],["i59381","c14907","كريب شوكولا وفريز",3.25],["i59382","c14907","وافل شوكولا",3.0,"",0,"waffle-1"],["i59383","c14907","وافل شوكولا وموز ومكسرات",3.0,"",0,"waffle-3"],["i59384","c14907","وافل شوكولا مع ايس كريم",3.0],["i59385","c14907","وافل شوكولا وفواكه",3.0],["i59386","c14907","وافل شوكولا وفريز",3.0],["i59387","c14907","وافل جلاكسي",3.0],["i59388","c14907","وافل شوكولا وموز",3.0],["i59389","c14907","وافل عسل ومكسرات",3.5],["i59390","c14907","نابلسية ناعمة",3.0],["i59391","c14907","نابلسية مع بوظة",4.0],["i59408","c14908","كوكتيل حليب وموز",2.5],["i59409","c14908","كوكتيل فواكه",2.5],["i59410","c14908","وجبة جبنة",1.9],["i59411","c14908","فرابيه نسكافيه",2.25],["i59412","c14908","فرابيه شوكولا",2.25],["i59413","c14908","افوكادو",4.0],["i59414","c14908","افوكادو اكسترا",4.65],["i59415","c14908","كوكتيل فرولاتو",2.25],["i59416","c14908","سلطة فواكه",3.25],["i59417","c14908","سلطة كيندر",3.5],["i59418","c14908","شوكولامو",2.5],["i59419","c14908","سلطة شوكولا",3.5],["i59420","c14908","سموزي ليمون ونعناع",2.0,"",0,"lemonade-1"],["i59421","c14908","مستحلب اللوز",2.0],["i59422","c14908","ميلك شيك فريز",2.25],["i59423","c14908","ميلك شيك شوكولا",2.25],["i59424","c14908","عصير رمان",2.0],["i59425","c14908","عصير برتقال طبيعي",2.0,"",0,"orange-juice-1"],["i59426","c14908","عصير جزر",2.0],["i59427","c14908","عصير كرز طبيعي",2.0],["i59428","c14908","عصير اناناس طبيعي",2.0],["i59439","c14908","عصير ليمون",2.1,"",0,"lemonade-2"],["i59451","c14908","عصير فريز",2.0],["i59348","c14905","كولا كينزا",0.55],["i59349","c14905","عيران شيف شافي",0.5],["i59350","c14905","مياه غازية",0.25],["i59352","c14905","ماء صغير",0.2]]};
 /* ============================================================================== */
 </script>
 
@@ -361,6 +497,7 @@ const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شي�
 <symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 14 5 7M20.5 14 19 7"/></symbol>
 <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/></symbol>
 <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3.5 10h17M12 14v7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
@@ -402,6 +539,11 @@ const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شي�
 
 <main>
 <div id="orderView" hidden>
+<section id="feat" class="feat" hidden><div class="wrap">
+<div class="sec-head rv"><h2>مختارات من القائمة</h2><span class="note">اسحب لتشاهد المزيد</span></div>
+<div class="rail" id="rail" tabindex="0" aria-label="مختارات"></div>
+<div class="rail-nav"><button type="button" class="icon-btn" id="railPrev" aria-label="السابق"><svg class="ico"><use href="#i-chev"/></svg></button><button type="button" class="icon-btn" id="railNext" aria-label="التالي"><svg class="ico" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button></div>
+</div></section>
 <div class="toolbar"><div class="wrap">
 <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
 </div></div>
@@ -420,14 +562,17 @@ const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شي�
 </div></section>
 <section id="book"><div class="wrap">
 <div class="sec-head"><h2>احجز موعدك</h2></div>
+<ol class="steps" id="bookSteps" aria-label="مراحل الحجز"><li class="on">الخدمة</li><li>الموعد</li><li>بياناتك</li></ol>
 <form class="form" id="bookForm" novalidate>
 <label class="field" id="branchLabel" hidden>الفرع<select name="branch" id="branchSelect"></select></label>
-<label class="field">الخدمة<select name="service" id="serviceSelect"></select></label>
+<label class="field svc-field">الخدمة<select name="service" id="serviceSelect"></select></label>
+<div class="daychips" id="dayChips" role="radiogroup" aria-label="اختر اليوم" hidden></div>
+<div class="daychips" id="timeChips" role="radiogroup" aria-label="اختر الوقت" hidden></div>
 <label class="field">الاسم الكامل<input name="name" required autocomplete="name"></label>
 <label class="field">رقم الهاتف<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="09XXXXXXXX" dir="ltr"></label>
 <div class="two">
-<label class="field">اليوم<input name="date" type="date" required></label>
-<label class="field">الوقت المفضّل<select name="time" id="timeSelect"></select></label>
+<label class="field date-field">اليوم<input name="date" type="date" required></label>
+<label class="field time-field">الوقت المفضّل<select name="time" id="timeSelect"></select></label>
 </div>
 <label class="field">ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
 <button class="btn btn-wa" type="submit"><svg class="ico"><use href="#i-wa"/></svg>إرسال طلب الحجز عبر واتساب</button>
@@ -438,7 +583,7 @@ const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شي�
 
 <section id="info"><div class="wrap info">
 <div>
-<div class="sec-head"><h2>الدوام</h2><span class="note">حسب توقيت سوريا</span></div>
+<div class="sec-head"><h2>الدوام</h2><span class="note" id="hoursNote">حسب توقيت سوريا</span></div>
 <div class="list hours" id="hoursTable"></div>
 </div>
 <div>
@@ -457,6 +602,7 @@ const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شي�
 
 <footer><div class="wrap">
 <span>© <span id="yr" class="num"></span> <span data-bind="name"></span></span>
+<details class="credits" id="credits" hidden><summary>الصور توضيحية من مكتبات صور مجانية · المصادر</summary><ul id="creditList"></ul></details>
 <button class="btn btn-tonal" id="qrOpen"><svg class="ico"><use href="#i-qr"/></svg>رمز QR للطاولات والواجهة</button>
 </div></footer>
 
@@ -502,25 +648,44 @@ const CONFIG = {"mode":"order","demo":true,"name":"مطعم وحلويات شي�
 (function(){
 "use strict";
 const C = CONFIG, $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-if (C.I) { C.items = C.I.map(a => ({id:a[0], cat:a[1], name:a[2], price:a[3]||0, desc:a[4]||"", est:!!a[5]})); delete C.I; }
+if (C.I) { C.items = C.I.map(a => ({id:a[0], cat:a[1], name:a[2], price:a[3]||0, desc:a[4]||"", est:!!a[5], img:a[6]||""})); delete C.I; }
 const STYLE = document.documentElement.dataset.style || "grill";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dec = C.decimals || 0;
 const fmt = n => { const v = Number(n).toLocaleString("en-US", {minimumFractionDigits: dec, maximumFractionDigits: dec});
 return C.currency === "$" ? "\u2066$" + v + "\u2069" : v + " " + C.currency; };
 const fmtTxt = n => fmt(n).replace(/[\u2066\u2069]/g, "");  // plain text for WhatsApp messages
+const approx = n => fmt(n).replace("⁦", "⁦≈ ");
 const store = { get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
 const icon = id => `<svg class="ico"><use href="#${id}"/></svg>`;
+const iso = t => String(t).replace(/(\d+\s*[-–]\s*\d+)/g, "\u2066$1\u2069");  // keep numeric ranges in reading order
 const vt = fn => (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) ? document.startViewTransition(fn) : fn();
 
 /* ---- theme + bindings ---- */
 const t = C.theme, r = document.documentElement.style;
-[["--primary",t.primary],["--primary-ink",t.primaryInk],["--accent",t.accent],["--bg",t.bg],["--surface",t.surface],["--surface-2",t.surface2],["--text",t.text],["--muted",t.muted],["--line",t.line],["--tonal",t.tonal],["--field",t.field],["--outline",t.outline]]
+[["--primary",t.primary],["--primary-ink",t.primaryInk],["--accent",t.accent],["--bg",t.bg],["--surface",t.surface],["--surface-2",t.surface2],["--text",t.text],["--muted",t.muted],["--line",t.line],["--tonal",t.tonal],["--field",t.field],["--outline",t.outline],["--fd",C.fd && JSON.stringify(C.fd)]]
 .forEach(([k,v]) => v && r.setProperty(k,v));
 document.querySelector('meta[name="theme-color"]').content = t.bg;
 $$("[data-bind]").forEach(el => { el.textContent = C[el.dataset.bind] || ""; });
 $("#ribbon").hidden = !C.demo;
+const heroName = C.name.split(/\s[-–—]\s|\s\(/)[0].trim();
+$("#heroName").textContent = heroName;
+if (heroName.length > 16) document.documentElement.classList.add("long-name");
+if (C.fd) document.documentElement.classList.add("has-fd");
+if (C.hoursEst) $("#hoursNote").textContent = "حسب توقيت سوريا · تقريبي بانتظار تأكيد المحل";
 $("#yr").textContent = new Date().getFullYear();
+$$(".tagline").forEach(el => { el.innerHTML = iso(esc(el.textContent)); });
+if (C.credits && C.credits.length) {
+$("#creditList").innerHTML = C.credits.map(c => `<li>${esc(c.t)} — ${esc(c.by || "")} · <a href="${esc(c.u)}" target="_blank" rel="noopener nofollow">${esc(c.l)}</a></li>`).join("");
+$("#credits").hidden = false;
+}
+requestAnimationFrame(() => {
+if (!document.documentElement.classList.contains("ph")) return;
+$$("main section .sec-head, #info .card, #info .hours").forEach(el => el.classList.add("rv"));
+if (!("IntersectionObserver" in window)) { $$(".rv").forEach(el => el.classList.add("in")); return; }
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px 0px 0px"});
+$$(".rv").forEach(el => io.observe(el));
+});
 
 /* ---- monogram (first letter of the distinctive word) ---- */
 const GENERIC = /^(مطعم|مطبخ|كافيه|مقهى|مجمع|مركز|د\.|دكتور|حلويات|شركة|مجموعة|مكتبة|معهد|مدرسة|أفران|بيتزا|معجنات|شاورما|عيادة|محل|محلات|مفروشات|سيتي|مول|-)$/;
@@ -529,11 +694,11 @@ const word = C.name.split(/\s+/).find(w => !isGen(w)) || C.name;
 const letter = word.replace(/^ال(?=..)/, "").charAt(0) || "•";
 const blob = C.name + " " + (C.services||[]).map(x => x.name).join(" ") + " " + (C.tagline||"");
 const EMB = { grill:"i-flame", popular:"i-bag", sweets:"i-star8", cafe:"i-cup", shop:"i-tag",
-clinic: /أسنان|سن|زرع|تقويم/.test(blob) ? "i-tooth" : /عين|عيون|بصري|نظار/.test(blob) ? "i-glasses" : /قرآن|تحفيظ|معهد|دورات|لغات|مكتبة/.test(blob) ? "i-book"
+clinic: /عين|عيون|بصري|نظار/.test(blob) ? "i-glasses" : /أسنان|زرع|تقويم|تبييض/.test(blob) ? "i-tooth" : /قرآن|تحفيظ|معهد|دورات|لغات|مكتبة/.test(blob) ? "i-book"
 : /قيادة|سيارات|تصويج/.test(blob) ? "i-wheel" : "i-steth" };
 const emblem = EMB[STYLE] || "i-star8";
 $("#mono").textContent = letter; $("#mono2").innerHTML = icon(emblem);
-const words = C.name.split(/\s+/); while (words.length > 2 && isGen(words[0])) words.shift();
+const words = C.name.split(/\s[-–—]\s|\s\(/)[0].trim().split(/\s+/); while (words.length > 2 && isGen(words[0])) words.shift();
 $("#shortName").textContent = words.join(" ");
 const SIG = {
 grill: '<div class="grate"></div><div class="skewers"><i></i><i></i><i></i></div>',
@@ -547,9 +712,24 @@ cafe: '<svg class="cupart" viewBox="0 0 200 150"><g class="steam"><path d="M78 5
 clinic: '<div class="cal"><header><i></i><i></i></header><div class="days">' + Array.from({length:15},(_,i)=>`<b${i===8?' class="on"':''}></b>`).join("") + '</div></div>',
 shop: '<div class="front"><div class="awn"></div><div class="win"><i></i><i></i><i></i><i></i></div></div>'
 };
-$("#sig").innerHTML = SIG[STYLE] || SIG.grill;
-if (STYLE === "clinic" && C.mode === "booking") {
-$("#sig").innerHTML = '<div class="quick"><span class="qmotif" aria-hidden="true">' + icon(emblem) + '</span><div class="qhead"><b>' + icon("i-cal") + 'احجز موعدك</b><span>ثلاث خطوات، ويصلك التأكيد على واتساب</span></div>'
+if (C.art) document.documentElement.classList.add("has-art");
+$("#sig").innerHTML = C.art || SIG[STYLE] || SIG.grill;
+const IMG = C.imgBase || "../img/";
+const pic = (k, size) => IMG + k + (size ? "-" + size : "") + ".webp";
+const PH = !!(C.photos && (C.photos.hero || (C.photos.art && C.art)));
+if (PH) {
+document.documentElement.classList.add("ph");
+document.documentElement.style.setProperty("--scrim", (C.theme.dark ? C.theme.bg : C.theme.text));
+$("#sig").innerHTML = C.photos.hero
+? `<figure class="phm"><div class="pz"><img src="${pic(C.photos.hero, "m")}" srcset="${pic(C.photos.hero, "m")} 720w, ${pic(C.photos.hero)} 1400w" sizes="(min-width:820px) 1200px, 100vw" alt="" fetchpriority="high" decoding="async"></div><figcaption>صورة توضيحية</figcaption><div class="ov"><span class="kick" id="kick"></span></div></figure>`
+: `<figure class="phm artm"><div class="pz">${C.art}</div><div class="ov"><span class="kick" id="kick"></span></div></figure>`;
+$(".phm .ov").appendChild($("#heroName"));
+$("#kick").textContent = C.city;
+$(".stage").removeAttribute("aria-hidden");
+if (C.art) $("#info .card").insertAdjacentHTML("afterbegin", '<div class="sigart" aria-hidden="true">' + C.art + '</div>');
+}
+if (STYLE === "clinic" && C.mode === "booking" && !PH) {
+$("#sig").innerHTML = '<div class="quick"><span class="qmotif" aria-hidden="true">' + (C.art || icon(emblem)) + '</span><div class="qhead"><b>' + icon("i-cal") + 'احجز موعدك</b><span>ثلاث خطوات، ويصلك التأكيد على واتساب</span></div>'
 + '<ol class="qsteps"><li>اختر الخدمة</li><li>اختر اليوم والوقت</li><li>أرسل الطلب على واتساب</li></ol>'
 + '<a class="btn btn-primary" href="#services" id="qGo">ابدأ الحجز</a></div>';
 $("#mainCta").hidden = true;
@@ -668,10 +848,10 @@ const noPrices = C.items.every(i => !i.price);
 if (noPrices) $("#priceNote").textContent = [d0, "الأسعار حسب الطلب — يرسل لك المحل السعر على واتساب"].filter(Boolean).join(" · ");
 const allEst = C.items.some(i => i.price) && C.items.filter(i => i.price).every(i => i.est);
 if (allEst) { $("#priceNote").innerHTML = '<span class="notice">كل الأسعار تقديرية بانتظار تأكيد المحل</span>'; }
-const priceHtml = i => noPrices ? "" : i.price ? `<span class="num">${fmt(i.price)}</span>${i.est && !allEst ? '<span class="est">تقديري</span>' : ""}` : '<span class="ask">السعر عند الطلب</span>';
+const priceHtml = i => noPrices ? "" : i.price ? `<span class="num">${i.est ? approx(i.price) : fmt(i.price)}</span>${i.est && !allEst ? '<span class="est">تقديري</span>' : ""}` : '<span class="ask">السعر عند الطلب</span>';
 const ctlHtml = i => cart[i.id]
 ? `<div class="step"><button data-inc="${esc(i.id)}" aria-label="زيادة ${esc(i.name)}">${icon("i-plus")}</button><output class="num">${cart[i.id]}</output><button data-dec="${esc(i.id)}" aria-label="إنقاص ${esc(i.name)}">${icon("i-minus")}</button></div>`
-: `<button class="add" data-inc="${esc(i.id)}" aria-label="إضافة ${esc(i.name)}">${icon("i-plus")}<span>أضف</span></button>`;
+: `<button class="add" data-inc="${esc(i.id)}" aria-label="إضافة ${esc(i.name)}">${icon("i-plus")}<span>${i.price ? "أضف" : "اسأل"}</span></button>`;
 const rowHtml = i => `<div class="row${cart[i.id] ? " has" : ""}" data-row="${esc(i.id)}"><span class="nm">${esc(i.name)}</span><span class="ds">${esc(i.desc||"")}</span>${noPrices ? "" : `<span class="pr">${priceHtml(i)}</span>`}<div class="ctl">${ctlHtml(i)}</div></div>`;
 const glyph = n => /موبايل|جوال|هاتف|شاشات|بطاري|شواحن|سوفت|إكسسوار/.test(n) ? "i-mobile" : /حقيب|حقائب/.test(n) ? "i-bag"
 : /عباي|قفطان|قفاطين|فستان|فساتين/.test(n) ? "i-dress" : /معطف|معاطف|ألبسة|ملابس|أحذية|جاكيت/.test(n) ? "i-hanger" : /غرف|صالون|مطابخ|مفروشات|كنب/.test(n) ? "i-sofa"
@@ -680,22 +860,33 @@ const footHtml = i => `<div class="foot">${noPrices ? '<span class="cap">الس�
 const tkHtml = i => `<div class="tk${cart[i.id] ? " has" : ""}" data-row="${esc(i.id)}"><span class="nm">${esc(i.name)}</span>${i.desc ? `<span class="ds">${esc(i.desc)}</span>` : ""}${footHtml(i)}</div>`;
 const tileHtml = i => `<div class="tile${cart[i.id] ? " has" : ""}" data-row="${esc(i.id)}"><div class="art" aria-hidden="true"><b>${esc(i.name.replace(/^ال(?=..)/, "").charAt(0))}</b>${icon(glyph(i.name + " " + ((catName[i.cat]||{}).name||"")))}</div><span class="nm">${esc(i.name)}</span>${i.desc ? `<span class="ds">${esc(i.desc)}</span>` : ""}${footHtml(i)}</div>`;
 const shopRowHtml = i => `<div class="row${cart[i.id] ? " has" : ""}" data-row="${esc(i.id)}"><span class="gl" aria-hidden="true">${icon(glyph(i.name + " " + ((catName[i.cat]||{}).name||"")))}</span><span class="nm">${esc(i.name)}</span><span class="ds">${esc(i.desc||"")}</span>${noPrices ? "" : `<span class="pr">${priceHtml(i)}</span>`}<div class="ctl">${ctlHtml(i)}</div></div>`;
-const itemHtml = STYLE === "popular" ? tkHtml : STYLE === "shop" ? shopRowHtml : rowHtml;
+const thumb = i => i.img ? `<img class="th" src="${pic(i.img, "s")}" alt="" loading="lazy" decoding="async" width="84" height="84">` : `<span class="th" aria-hidden="true">${icon(STYLE === "shop" ? glyph(i.name + " " + ((catName[i.cat]||{}).name||"")) : EMB[STYLE] || "i-bag")}</span>`;
+const mrowHtml = i => `<div class="mrow${cart[i.id] ? " has" : ""}" data-row="${esc(i.id)}">${thumb(i)}<span class="nm">${esc(i.name)}</span>${i.desc ? `<span class="ds">${esc(i.desc)}</span>` : ""}${noPrices ? "" : `<span class="pr">${priceHtml(i)}</span>`}<div class="ctl">${ctlHtml(i)}</div></div>`;
+const itemHtml = PH ? mrowHtml : STYLE === "popular" ? tkHtml : STYLE === "shop" ? shopRowHtml : rowHtml;
+const listCls = PH ? "list mlist" : "list";
+if (PH && C.photos.feat && C.photos.feat.length) {
+const fcHtml = i => `<article class="fc rv" style="--i:${C.photos.feat.indexOf(i.id)}" data-row="${esc(i.id)}"><div class="im"><img src="${pic(i.img || C.photos.hero, "m")}" alt="" loading="${C.photos.feat.indexOf(i.id) < 3 ? "eager" : "lazy"}" decoding="async"></div><div class="b"><span class="nm">${esc(i.name)}</span><span class="pr">${i.price ? priceHtml(i) : "السعر عند الطلب"}</span><div class="ctl">${ctlHtml(i)}</div></div></article>`;
+$("#rail").innerHTML = C.photos.feat.map(id => byId[id]).filter(Boolean).map(fcHtml).join("");
+$("#feat").hidden = false;
+const rail = $("#rail"), stepW = () => (rail.firstElementChild ? rail.firstElementChild.getBoundingClientRect().width + 16 : 300);
+$("#railNext").addEventListener("click", () => rail.scrollBy({left: -stepW(), behavior: "smooth"}));
+$("#railPrev").addEventListener("click", () => rail.scrollBy({left: stepW(), behavior: "smooth"}));
+}
 function renderItems(){
 const q = norm(query);
 const list = C.items.filter(i => (cat==="all" || i.cat===cat) && (!q || norm(i.name + " " + (i.desc||"")).includes(q)));
 $("#noItems").hidden = list.length > 0;
-if (q || C.categories.length < 2) { $("#items").innerHTML = list.length ? `<div class="list">${list.map(itemHtml).join("")}</div>` : ""; return; }
+if (q || C.categories.length < 2) { $("#items").innerHTML = list.length ? `<div class="${listCls}">${list.map(itemHtml).join("")}</div>` : ""; return; }
 const groups = [];
 list.forEach(i => { const g = groups[groups.length-1]; if (g && g.cat === i.cat) g.items.push(i); else groups.push({cat:i.cat, items:[i]}); });
-$("#items").innerHTML = groups.map(g => `<div><div class="group-h"><h3>${esc((catName[g.cat]||{}).name||"")}</h3></div><div class="list">${g.items.map(itemHtml).join("")}</div></div>`).join("");
+$("#items").innerHTML = groups.map(g => `<div><div class="group-h"><h3>${esc((catName[g.cat]||{}).name||"")}</h3></div><div class="${listCls}">${g.items.map(itemHtml).join("")}</div></div>`).join("");
 }
 function updateRow(id, bump){
-const row = document.querySelector(`[data-row="${CSS.escape(id)}"]`);
-if (!row) return;
+document.querySelectorAll(`[data-row="${CSS.escape(id)}"]`).forEach(row => {
 row.querySelector(".ctl").innerHTML = ctlHtml(byId[id]);
 row.classList.toggle("has", !!cart[id]);
 if (bump) { const s = row.querySelector(".step"); s && s.classList.add("pop"); }
+});
 }
 function change(id, d){
 const before = cart[id] || 0;
@@ -708,8 +899,18 @@ try { if (d > 0 && navigator.vibrate && navigator.userActivation && navigator.us
 }
 document.addEventListener("click", e => {
 const inc = e.target.closest("[data-inc]"), dc = e.target.closest("[data-dec]");
+if (inc && !inc.closest(".sheet")) fly(inc);
 if (inc) change(inc.dataset.inc, 1); if (dc) change(dc.dataset.dec, -1);
 });
+function fly(from){
+if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
+const a = from.getBoundingClientRect(), bar = $("#cartbar"), b = bar.getBoundingClientRect();
+const tx = (b.width ? b.left + 40 : innerWidth / 2) - (a.left + a.width / 2), ty = (b.width && bar.classList.contains("show") ? b.top + b.height / 2 : innerHeight - 40) - (a.top + a.height / 2);
+const d = document.createElement("i"); d.className = "fly"; d.style.left = (a.left + a.width / 2 - 11) + "px"; d.style.top = (a.top + a.height / 2 - 11) + "px";
+document.body.appendChild(d);
+d.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${tx*.5}px,${ty*.5 - 80}px) scale(.9)`},{transform:`translate(${tx}px,${ty}px) scale(.35)`,opacity:.7}],
+{duration: 650, easing: "cubic-bezier(.3,.6,.3,1)"}).onfinish = () => { d.remove(); bar.animate([{transform:"scale(1)"},{transform:"scale(1.05)"},{transform:"scale(1)"}], {duration: 320, easing: "ease-out"}); };
+}
 const total = () => Object.entries(cart).reduce((s,[k,q]) => s + (byId[k].price||0)*q, 0);
 const unpriced = () => Object.keys(cart).some(k => !byId[k].price);
 const count = () => Object.values(cart).reduce((s,q) => s+q, 0);
@@ -768,7 +969,7 @@ document.body.style.paddingBottom = "24px"; document.documentElement.style.scrol
 $("#serviceList").innerHTML = C.services.map(s => `
 <button type="button" class="row" role="radio" aria-checked="false" data-svc="${esc(s.id)}"><span class="nm">${esc(s.name)}</span>
 <span class="ds">${esc(s.desc||"")}</span>
-${s.price ? `<span class="pr"><span class="num">${fmt(s.price)}</span>${s.est?'<span class="est">تقديري</span>':""}</span>` : ""}
+${s.price ? `<span class="pr"><span class="num">${s.est ? approx(s.price) : fmt(s.price)}</span>${s.est?'<span class="est">تقديري</span>':""}</span>` : ""}
 <span class="check">${icon("i-check")}</span></button>`).join("");
 $("#serviceSelect").innerHTML = C.services.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
 $("#timeSelect").innerHTML = C.bookingTimes.map(x => `<option>${esc(x)}</option>`).join("");
@@ -778,6 +979,18 @@ $("#branchLabel").hidden = false;
 }
 const d = $("#bookForm").date; d.min = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0,10); d.value = d.min;
 const pick = id => $$("#serviceList .row").forEach(x => { x.setAttribute("aria-checked", String(x.dataset.svc === id)); });
+if (C.services.length) pick(C.services[0].id);
+if (PH) {
+const f = $("#bookForm"), steps = $$("#bookSteps li"), stepTo = n => steps.forEach((li, k) => li.classList.toggle("on", k <= n));
+const DN = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], base = new Date(Date.now() + 3 * 3600e3);
+const days = Array.from({length: 7}, (_, k) => { const d = new Date(base.getTime() + k * 864e5); return {v: d.toISOString().slice(0,10), dn: k === 0 ? "اليوم" : k === 1 ? "غداً" : DN[d.getUTCDay()], dd: d.getUTCDate() + "/" + (d.getUTCMonth() + 1)}; });
+const chipSet = (box, items, onPick) => { box.innerHTML = items.map((x, k) => `<button type="button" role="radio" aria-checked="${k === 0}" data-v="${esc(x.v)}"><b>${iso(esc(x.dn))}</b>${x.dd ? `<span class="num">${esc(x.dd)}</span>` : ""}</button>`).join(""); box.hidden = false;
+box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; box.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", String(x === b))); onPick(b.dataset.v); }); };
+chipSet($("#dayChips"), days, v => { f.date.value = v; stepTo(1); });
+if (C.bookingTimes.length) chipSet($("#timeChips"), C.bookingTimes.map(t => ({v: t, dn: t})), v => { $("#timeSelect").value = v; stepTo(1); });
+f.addEventListener("input", e => { if (e.target.name === "name" || e.target.name === "phone") stepTo(2); });
+$("#serviceList").addEventListener("click", () => stepTo(0));
+}
 $("#serviceList").addEventListener("click", e => {
 const b = e.target.closest(".row"); if (!b) return;
 pick(b.dataset.svc); $("#serviceSelect").value = b.dataset.svc;
