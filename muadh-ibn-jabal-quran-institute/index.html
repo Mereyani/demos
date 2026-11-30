@@ -617,7 +617,7 @@ const CONFIG = {"mode":"booking","demo":true,"name":"معهد معاذ بن جب
 
 <footer><div class="wrap">
 <span>© <span id="yr" class="num"></span> <span data-bind="name"></span></span>
-<details class="credits" id="credits" hidden><summary>الصور توضيحية من مكتبات صور مجانية · المصادر</summary><ul id="creditList"></ul></details>
+<details class="credits" id="credits" hidden><summary>صور توضيحية من مكتبات صور مجانية · المصادر</summary><ul id="creditList"></ul></details>
 <button class="btn btn-tonal" id="qrOpen"><svg class="ico"><use href="#i-qr"/></svg>رمز QR للطاولات والواجهة</button>
 </div></footer>
 
@@ -736,7 +736,7 @@ if (PH) {
 document.documentElement.classList.add("ph");
 document.documentElement.style.setProperty("--scrim", (C.theme.dark ? C.theme.bg : C.theme.text));
 $("#sig").innerHTML = C.photos.hero
-? `<figure class="phm"><div class="pz"><img src="${pic(C.photos.hero, "m")}" srcset="${pic(C.photos.hero, "m")} 720w, ${pic(C.photos.hero)} 1400w" sizes="(min-width:820px) 1200px, 100vw" alt="" fetchpriority="high" decoding="async"></div><figcaption>صورة توضيحية</figcaption><div class="ov"><span class="kick" id="kick"></span></div></figure>`
+? `<figure class="phm"><div class="pz"><img src="${pic(C.photos.hero, "m")}" srcset="${pic(C.photos.hero, "m")} 720w, ${pic(C.photos.hero)} 1400w" sizes="(min-width:820px) 1200px, 100vw" alt="" fetchpriority="high" decoding="async"></div>${C.photos.own ? "" : "<figcaption>صورة توضيحية</figcaption>"}<div class="ov"><span class="kick" id="kick"></span></div></figure>`
 : `<figure class="phm artm"><div class="pz">${C.art}</div><div class="ov"><span class="kick" id="kick"></span></div></figure>`;
 $(".phm .ov").appendChild($("#heroName"));
 $("#kick").textContent = C.city;
